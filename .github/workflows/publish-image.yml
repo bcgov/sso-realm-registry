@@ -105,6 +105,11 @@ jobs:
           namespace: ${{ env.OPENSHIFT_NAMESPACE }}
           insecure_skip_tls_verify: true
 
+      - name: Install Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v3.10.2
+
       - name: Deploy app with Helm chart
         run: |
           namespace=${{ env.OPENSHIFT_NAMESPACE }}
